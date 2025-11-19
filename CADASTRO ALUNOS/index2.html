@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Alunos</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+    <div class="container">
+        <h1>Cadastro de Alunos</h1>
+
+        <form id="formAluno">
+            <label for="nome">Nome do Aluno:</label>
+            <input type="text" id="nome" required>
+
+            <label for="idade">Idade:</label>
+            <input type="number" id="idade" required>
+
+            <label for="curso">Curso:</label>
+            <input type="text" id="curso" required>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <h2>Alunos Cadastrados</h2>
+        <ul id="listaAlunos"></ul>
+    </div>
+
+    <script>
+        const form = document.getElementById("formAluno");
+        const lista = document.getElementById("listaAlunos");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // 1. Coleta os valores dos campos
+            const nome = document.getElementById("nome").value;
+            const idade = document.getElementById("idade").value;
+            const curso = document.getElementById("curso").value;
+
+            // 2. Cria o novo item de lista (li)
+            const item = document.createElement("li");
+            
+            // CORREÇÃO: Usando CRASES (`` ` ``) para Template String
+            item.textContent = `${nome} - ${idade} anos - Curso: ${curso}`;
+
+            // 3. Adiciona o item à lista (ul)
+            lista.appendChild(item);
+
+            // 4. Limpa o formulário
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
